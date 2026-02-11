@@ -1,0 +1,18 @@
+query GetRecipes {
+  getRecipes {
+    recipeName
+    foodCategory
+    ingredients {
+      name
+      quantity
+      unit
+      preparation
+    }
+    instructions {
+      step
+      description
+      duration
+      temperature
+    }
+  }
+}
