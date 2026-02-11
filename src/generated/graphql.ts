@@ -22,6 +22,7 @@ export enum CookMethod {
   Grill = 'GRILL',
   None = 'NONE',
   Oven = 'OVEN',
+  RiceCooker = 'RICE_COOKER',
   Stove = 'STOVE'
 }
 
@@ -178,7 +179,7 @@ export type Query = {
 
 
 export type QueryGetRecipeByNameArgs = {
-  input: Scalars['String']['input'];
+  recipeName: Scalars['String']['input'];
 };
 
 
@@ -268,6 +269,7 @@ export enum CookMethod {
   Grill = 'GRILL',
   None = 'NONE',
   Oven = 'OVEN',
+  RiceCooker = 'RICE_COOKER',
   Stove = 'STOVE'
 }
 
@@ -424,7 +426,7 @@ export type Query = {
 
 
 export type QueryGetRecipeByNameArgs = {
-  input: Scalars['String']['input'];
+  recipeName: Scalars['String']['input'];
 };
 
 

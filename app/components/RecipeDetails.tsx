@@ -1,14 +1,31 @@
-import { Clock, CookingPot, ChefHat, Thermometer } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Clock, CookingPot, ChefHat, Thermometer, ChevronDown } from "lucide-react";
 import { GetRecipesQuery } from "@/src/generated/graphql";
+import { useState } from "react";
 
 interface RecipeDetailsProps {
     recipe: GetRecipesQuery['getRecipes'][0];
 }
 
 export default function RecipeDetails({ recipe }: RecipeDetailsProps) {
+    const [servingMultiplier, setServingMultiplier] = useState(1);
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+
     const formatPreparation = (prep: string) => prep.toLowerCase().replace(/_/g, ' ');
     const formatUnit = (unit: string) => unit.toLowerCase();
+    const formatCategory = (category: string) => category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()
+
+    const scaleQuantity = (quantity: number) => {
+        const scaled = quantity * servingMultiplier;
+        return Math.round(scaled * 100) / 100;
+    };
+
+    const scalingOptions = [
+        { value: 0.5, label: 'Half Recipe' },
+        { value: 1, label: 'Original Recipe' },
+        { value: 2, label: 'Double Recipe' },
+    ];
+
+    const currentOption = scalingOptions.find(opt => opt.value === servingMultiplier);
 
     return (
         <div className="page-container recipe-details-container content-wrapper">
@@ -18,9 +35,40 @@ export default function RecipeDetails({ recipe }: RecipeDetailsProps) {
                     <div className="recipe-header-content">
                         <div>
                             <h1 className="recipe-main-title">{recipe.recipeName}</h1>
-                            <Badge variant="outline">{recipe.foodCategory}</Badge>
                         </div>
-                        <ChefHat className="recipe-header-icon" />
+
+                        {/* Modern Dropdown on the right side */}
+                        <div className="recipe-header-right">
+                            <div className="serving-dropdown-container">
+                                <div
+                                    className="serving-dropdown-trigger"
+                                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                                >
+                                    <span className="serving-dropdown-text">
+                                        {currentOption?.label}
+                                    </span>
+                                    <ChevronDown className={`serving-dropdown-icon ${dropdownOpen ? 'rotated' : ''}`} />
+                                </div>
+
+                                {dropdownOpen && (
+                                    <div className="serving-dropdown-menu">
+                                        {scalingOptions.map((option) => (
+                                            <div
+                                                key={option.value}
+                                                className={`serving-dropdown-item ${servingMultiplier === option.value ? 'active' : ''}`}
+                                                onClick={() => {
+                                                    setServingMultiplier(option.value);
+                                                    setDropdownOpen(false);
+                                                }}
+                                            >
+                                                {option.label}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                            <ChefHat className="recipe-header-icon" />
+                        </div>
                     </div>
                 </div>
             </div>
@@ -39,13 +87,13 @@ export default function RecipeDetails({ recipe }: RecipeDetailsProps) {
                 </div>
                 <div className="stat-card">
                     <ChefHat className="stat-icon" />
-                    <div className="stat-value">{recipe.foodCategory}</div>
+                    <div className="stat-value">{formatCategory(recipe.foodCategory)}</div>
                     <div className="stat-label">Category</div>
                 </div>
             </div>
 
             <div className="recipe-sections-grid">
-                {/* Ingredients */}
+                {/* Ingredients - Apply scaling */}
                 <div className="recipe-section">
                     <div className="recipe-section-header">
                         <h2 className="recipe-section-title">
@@ -61,7 +109,7 @@ export default function RecipeDetails({ recipe }: RecipeDetailsProps) {
                                         <span className="ingredient-name">{ingredient.name}</span>
                                         <div className="ingredient-details">
                                             <div className="ingredient-amount">
-                                                {ingredient.quantity} {formatUnit(ingredient.unit)}
+                                                {scaleQuantity(ingredient.quantity)} {formatUnit(ingredient.unit)}
                                             </div>
                                             <div className="ingredient-preparation">
                                                 {formatPreparation(ingredient.preparation)}
@@ -87,7 +135,10 @@ export default function RecipeDetails({ recipe }: RecipeDetailsProps) {
                             {recipe.instructions
                                 .sort((a, b) => a.step - b.step)
                                 .map((instruction, index) => (
-                                    <div key={index} className="instruction-item">
+                                    <div
+                                        key={index}
+                                        className="instruction-item"
+                                    >
                                         <div className="instruction-content">
                                             <div className="instruction-step-number">
                                                 {instruction.step}
@@ -96,22 +147,6 @@ export default function RecipeDetails({ recipe }: RecipeDetailsProps) {
                                                 <p className="instruction-text">
                                                     {instruction.description}
                                                 </p>
-                                                {(instruction.duration || instruction.temperature) && (
-                                                    <div className="instruction-badges">
-                                                        {instruction.duration && (
-                                                            <Badge variant="outline">
-                                                                <Clock style={{ height: '0.75rem', width: '0.75rem', marginRight: '0.25rem' }} />
-                                                                {instruction.duration} min
-                                                            </Badge>
-                                                        )}
-                                                        {instruction.temperature && (
-                                                            <Badge variant="outline">
-                                                                <Thermometer style={{ height: '0.75rem', width: '0.75rem', marginRight: '0.25rem' }} />
-                                                                {instruction.temperature}°F
-                                                            </Badge>
-                                                        )}
-                                                    </div>
-                                                )}
                                             </div>
                                         </div>
                                     </div>

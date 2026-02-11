@@ -4,7 +4,9 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import { RecipeProvider } from "./context/RecipeContext";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
   title: "Keck's Recipes",
@@ -18,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body>
         <RecipeProvider>
           <div className="app-container">
             <Navbar />

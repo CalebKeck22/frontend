@@ -3,31 +3,13 @@
 import { ArrowLeft } from "lucide-react";
 import { useRecipeContext } from "../context/RecipeContext";
 import RecipeDetails from "../components/RecipeDetails";
-import LoadingState from "../components/LoadingState";
-import ErrorState from "../components/ErrorState";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 export default function RecipePage() {
-    const { recipes, loading, error, selectedRecipe, setSelectedRecipe } = useRecipeContext();
-
-    if (loading) return <LoadingState />;
-    if (error) return <ErrorState error={error} />;
+    const { recipes, selectedRecipe, setSelectedRecipe } = useRecipeContext();
 
     if (selectedRecipe) {
         return (
             <div>
-                <div className="back-navigation">
-                    <div className="back-nav-content">
-                        <Button
-                            variant="ghost"
-                            onClick={() => setSelectedRecipe(null)}
-                        >
-                            <ArrowLeft style={{ height: '1rem', width: '1rem' }} />
-                            Back to Recipes
-                        </Button>
-                    </div>
-                </div>
                 <RecipeDetails recipe={selectedRecipe} />
             </div>
         );
@@ -56,7 +38,6 @@ export default function RecipePage() {
                         >
                             <div className="recipe-card-header">
                                 <h3 className="recipe-card-title">{recipe.recipeName}</h3>
-                                <Badge variant="secondary">{recipe.foodCategory}</Badge>
                             </div>
                             <div className="recipe-card-content">
                                 <div className="recipe-card-meta">

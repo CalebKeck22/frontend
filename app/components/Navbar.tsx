@@ -14,7 +14,7 @@ export default function Navbar() {
     const router = useRouter();
     const searchRef = useRef<HTMLDivElement>(null);
 
-    const { loading, searchRecipes, setSelectedRecipe } = useRecipeContext();
+    const { searchRecipes, setSelectedRecipe } = useRecipeContext();
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
@@ -60,7 +60,7 @@ export default function Navbar() {
                     }}
                 >
                     <ChefHat className="brand-icon" />
-                    <span className="brand-text">Keck's Recipes</span>
+                    <span className="brand-text">Recipes</span>
                 </div>
 
                 <div className="search-section" ref={searchRef}>
@@ -68,14 +68,13 @@ export default function Navbar() {
                         <Search className="search-input-icon" />
                         <input
                             type="text"
-                            placeholder="Search recipes..."
+                            placeholder="Search recipes"
                             value={searchInput}
                             onChange={handleInputChange}
                             className="search-input"
-                            disabled={loading}
                         />
 
-                        {showResults && !loading && (
+                        {showResults && (
                             <SearchResults
                                 recipes={searchResults}
                                 searchTerm={searchInput}

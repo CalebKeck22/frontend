@@ -20,14 +20,17 @@ const GET_RECIPES_QUERY = `
                 duration
                 temperature
             }
+            macros {
+                carbohydrates
+                fats
+                protein
+            }
         }
     }
 `;
 
 interface RecipeContextType {
     recipes: GetRecipesQuery['getRecipes'];
-    loading: boolean;
-    error: string | null;
     selectedRecipe: GetRecipesQuery['getRecipes'][0] | null;
     setSelectedRecipe: (recipe: GetRecipesQuery['getRecipes'][0] | null) => void;
     searchRecipes: (searchTerm: string) => GetRecipesQuery['getRecipes'];
@@ -99,8 +102,6 @@ export function RecipeProvider({ children }: { children: ReactNode }) {
     return (
         <RecipeContext.Provider value={{
             recipes,
-            loading,
-            error,
             selectedRecipe,
             setSelectedRecipe,
             searchRecipes

@@ -1,25 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
   --background: #0a0a0a;
   --foreground: #fafafa;
   --card: #121212;
-  --card-foreground: #fafafa;
-  --popover: #121212;
-  --popover-foreground: #fafafa;
+  --font-title: 'Black Ops One';
+  --font-main: '"Roboto", sans-serif';
   --primary: #fafafa;
   --primary-foreground: #0a0a0a;
   --secondary: #1a1a1a;
   --secondary-foreground: #fafafa;
-  --muted: #1a1a1a;
-  --muted-foreground: #a3a3a3;
   --accent: #1d7d00;
   --accent-foreground: #0a0a0a;
   --destructive: #dc2626;
   --destructive-foreground: #fafafa;
   --border: #262626;
   --input: #1a1a1a;
-  --ring: #1d7d00;
   --radius: 12px;
 }
 
@@ -31,7 +28,7 @@
 
 html,
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-main);
   background-color: var(--background);
   color: var(--foreground);
   line-height: 1.6;
@@ -39,7 +36,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Layout */
 .app-container {
   min-height: 100vh;
   background-color: var(--background);
@@ -80,11 +76,9 @@ body {
   }
 }
 
-/* Navigation */
 .main-navbar {
   position: sticky;
   top: 0;
-  z-index: 50;
   border-bottom: 1px solid var(--border);
   background-color: rgba(10, 10, 10, 0.95);
   backdrop-filter: blur(8px);
@@ -120,7 +114,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  cursor: pointer;
+  cursor: crosshair;
   transition: all 0.2s ease;
   flex-shrink: 0;
 }
@@ -137,6 +131,7 @@ body {
 }
 
 .brand-text {
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
   background: linear-gradient(to right, var(--foreground), var(--accent));
@@ -154,13 +149,6 @@ body {
   .brand-text {
     font-size: 1.5rem;
   }
-}
-
-/* Search */
-.search-section {
-  flex: 1;
-  position: relative;
-  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -254,7 +242,8 @@ body {
 }
 
 .recipe-card {
-  cursor: pointer;
+  margin: 1rem;
+  cursor: crosshair;
   transition: all 0.2s ease;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -262,18 +251,18 @@ body {
 }
 
 .recipe-card:hover {
-  background-color: rgba(29, 125, 0, 0.05);
-  /* Changed from rgba(245, 158, 11, 0.05) */
   border-color: rgba(29, 125, 0, 0.5);
-  /* Changed from rgba(245, 158, 11, 0.5) */
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  color: var(--accent);
+
 }
 
-.recipe-card:hover .recipe-card-title {
-  color: var(--accent);
+.recipe-card:hover .recipe-card-header {
+  color: var(--primary);
+  font-weight: 800;
 }
 
 .recipe-card-header {
+  color: var(--accent);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -318,11 +307,9 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   font-size: 0.875rem;
-  color: var(--muted-foreground);
   gap: 0.5rem;
 }
 
-/* Hero Section */
 .hero-section {
   margin-bottom: 1.5rem;
 }
@@ -345,6 +332,7 @@ body {
 }
 
 .hero-title {
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -371,7 +359,6 @@ body {
   }
 }
 
-/* Recipe Details */
 .recipe-header-section {
   margin-bottom: 1.5rem;
 }
@@ -399,6 +386,7 @@ body {
 }
 
 .recipe-main-title {
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -428,9 +416,10 @@ body {
 }
 
 .stats-grid {
+  margin: 1rem;
   display: grid;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-left: 10px;
   grid-template-columns: 1fr;
 }
 
@@ -488,6 +477,7 @@ body {
 }
 
 .recipe-sections-grid {
+  margin: 1rem;
   display: grid;
   gap: 1.5rem;
   grid-template-columns: 1fr;
@@ -673,7 +663,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Search Results */
 .search-results-container {
   position: absolute;
   top: 100%;
@@ -707,7 +696,7 @@ body {
 
 .search-result-item {
   padding: 0.75rem;
-  cursor: pointer;
+  cursor: crosshair;
   border-radius: var(--radius);
   transition: all 0.2s ease;
   margin: 0.25rem;
@@ -761,29 +750,6 @@ body {
   width: 0.75rem;
 }
 
-/* Back Navigation */
-.back-navigation {
-  border-bottom: 1px solid var(--border);
-}
-
-.back-nav-content {
-  padding: 1rem;
-  max-width: 1536px;
-  margin: 0 auto;
-}
-
-@media (min-width: 768px) {
-  .back-nav-content {
-    padding: 1rem 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .back-nav-content {
-    padding: 1rem 3rem;
-  }
-}
-
 /* Empty State */
 .empty-state {
   padding: 2rem 1rem;
@@ -816,11 +782,6 @@ body {
   font-size: 0.875rem;
 }
 
-/* Scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 8px;
-}
-
 .custom-scrollbar::-webkit-scrollbar-track {
   background: var(--muted);
   border-radius: 9999px;
@@ -834,4 +795,81 @@ body {
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   opacity: 0.7;
+}
+
+.recipe-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.serving-dropdown-container {
+  position: relative;
+}
+
+.serving-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: crosshair;
+  transition: all 0.2s ease;
+  min-width: 180px;
+  justify-content: space-between;
+}
+
+.serving-dropdown-trigger:hover {
+  border-color: var(--primary);
+  background: var(--accent);
+}
+
+.serving-dropdown-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.serving-dropdown-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s ease;
+  color: var(--muted-foreground);
+}
+
+.serving-dropdown-icon.rotated {
+  transform: rotate(180deg);
+}
+
+.serving-dropdown-menu {
+  position: absolute;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  min-width: 200px;
+}
+
+.serving-dropdown-item {
+  padding: 0.75rem 1rem;
+  cursor: crosshair;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+.serving-dropdown-item:hover {
+  border: 1px solid var(--accent);
+  border-color: var(--accent);
+  background-color: #262626;
+}
+
+.serving-dropdown-item.active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: bold;
+}
+
+.serving-dropdown-item:not(:last-child) {
+  border-bottom: 1px solid var(--border);
 }

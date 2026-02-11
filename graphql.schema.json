@@ -55,6 +55,12 @@
             "deprecationReason": null
           },
           {
+            "name": "RICE_COOKER",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "STOVE",
             "description": null,
             "isDeprecated": false,
@@ -1229,7 +1235,7 @@
             "description": null,
             "args": [
               {
-                "name": "input",
+                "name": "recipeName",
                 "description": null,
                 "type": {
                   "kind": "NON_NULL",

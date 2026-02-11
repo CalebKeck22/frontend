@@ -1,5 +1,4 @@
 import { Clock, Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { GetRecipesQuery } from "@/src/generated/graphql";
 
 interface SearchResultsProps {
@@ -42,7 +41,6 @@ export default function SearchResults({
                         >
                             <h4 className="search-result-title">{recipe.recipeName}</h4>
                             <div className="search-result-meta">
-                                <Badge variant="secondary">{recipe.foodCategory}</Badge>
                                 <div className="search-result-details">
                                     <div className="search-result-detail">
                                         <Users className="search-result-icon" />
