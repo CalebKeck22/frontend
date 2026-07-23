@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
       pagesBufferLength: 2,
     },
   }),
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/recipes',
+        permanent: true
+      }
+    ]
+  },
 };
 
 export default nextConfig;
