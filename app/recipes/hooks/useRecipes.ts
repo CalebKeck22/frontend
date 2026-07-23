@@ -35,7 +35,7 @@ export const useRecipeSearch = () => {
                 setLoading(true);
                 setError(null);
 
-                const res = await fetch("http://localhost:3004/graphql", {
+                const res = await fetch(process.env.NEXT_PUBLIC_GRAPHQL_URL!, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
